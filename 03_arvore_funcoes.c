@@ -1,8 +1,3 @@
-/*
- * Exercício 03 - Funções da Árvore Binária de Busca
- *
- * Implemente aqui as funções da árvore usadas em 03_arvore_binaria.c.
- */
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -13,28 +8,76 @@ typedef struct No {
     struct No *direita;
 } No;
 
-No* criarNo(int valor) {
-    /* TODO: alocar e inicializar um novo nó */
-    return NULL;
-}
-
 No* inserir(No *raiz, int valor) {
-    /* TODO: inserir o valor na árvore */
+    if (raiz == NULL) {
+        No *novo = (No*) malloc(sizeof(No));
+
+        novo->valor = valor;
+        novo->esquerda = NULL;
+        novo->direita = NULL;
+
+        return novo;
+    }
+
+    if (valor < raiz->valor) {
+        raiz->esquerda = inserir(raiz->esquerda, valor);
+    } else if (valor > raiz->valor) {
+        raiz->direita = inserir(raiz->direita, valor);
+    }
+
     return raiz;
 }
 
 void preOrdem(No *raiz) {
-    /* TODO: implementar o percurso pré-ordem */
+    if (raiz != NULL) {
+        printf("%d ", raiz->valor);
+        preOrdem(raiz->esquerda);
+        preOrdem(raiz->direita);
+    }
 }
 
 void emOrdem(No *raiz) {
-    /* TODO: implementar o percurso em ordem */
+    if (raiz != NULL) {
+        emOrdem(raiz->esquerda);
+        printf("%d ", raiz->valor);
+        emOrdem(raiz->direita);
+    }
 }
 
 void posOrdem(No *raiz) {
-    /* TODO: implementar o percurso pós-ordem */
+    if (raiz != NULL) {
+        posOrdem(raiz->esquerda);
+        posOrdem(raiz->direita);
+        printf("%d ", raiz->valor);
+    }
 }
 
 void emNivel(No *raiz) {
-    /* TODO: implementar o percurso em nível */
+    if (raiz == NULL) {
+        return;
+    }
+
+    No *fila[100];
+    int inicio = 0;
+    int fim = 0;
+
+    fila[fim] = raiz;
+    fim++;
+
+    while (inicio < fim) {
+        No *atual = fila[inicio];
+        inicio++;
+
+        printf("%d ", atual->valor);
+
+        if (atual->esquerda != NULL) {
+            fila[fim] = atual->esquerda;
+            fim++;
+        }
+
+        if (atual->direita != NULL) {
+            fila[fim] = atual->direita;
+            fim++;
+        }
+    }
 }
